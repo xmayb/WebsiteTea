@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Чайная Ива — тихое место для чая</title>
+
+  <!-- Google Fonts: три роли — display / eyebrow / body. Все три поддерживают кириллицу, проверь это сам при выборе других шрифтов -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,500&family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind через CDN (play-режим) — без сборки, идеально для скелета и обучения -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Здесь мы РАСШИРЯЕМ дефолтную палитру Tailwind своими токенами.
+    // Это и есть способ "правильно пользоваться" Tailwind: не выдумывать
+    // произвольные hex-цвета в классах (bg-[#A9672B]) по всему коду,
+    // а один раз завести именованные цвета и использовать bg-amber-tea и т.д.
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#EDE6D6',
+            ink: '#262019',
+            leaf: '#47543F',
+            amber: '#A9672B',
+            celadon: '#7C8B7A',
+            card: '#F7F3E8',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            eyebrow: ['"Unbounded"', 'sans-serif'],
+            body: ['"Manrope"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* === Механика scroll-reveal ===
+     Идея: у элемента по умолчанию opacity:0 и небольшой сдвиг вниз.
+     JS (внизу страницы) через IntersectionObserver добавляет класс .in-view,
+     когда элемент появляется во вьюпорте — CSS transition делает плавное появление.
+     Это дешевле по производительности, чем слушать scroll и считать позиции вручную. */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Задержка по порядку — простой способ сделать "каскадное" появление карточек */
+    .reveal:nth-child(2) {
+      transition-delay: 0.08s;
+    }
+
+    .reveal:nth-child(3) {
+      transition-delay: 0.16s;
+    }
+
+    .reveal:nth-child(4) {
+      transition-delay: 0.24s;
+    }
+
+    /* Уважение к reduced-motion — это не опционально, часть стандарта доступности */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        transition: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .steam path {
+        animation: none !important;
+      }
+    }
+
+    /* Декоративный "пар" над чашкой в hero — зацикленная CSS-анимация, без JS */
+    .steam path {
+      animation: steam-rise 3.5s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .steam path:nth-child(2) {
+      animation-delay: 0.6s;
+    }
+
+    .steam path:nth-child(3) {
+      animation-delay: 1.2s;
+    }
+
+    @keyframes steam-rise {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scaleY(1);
+      }
+
+      30% {
+        opacity: 0.6;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-28px) scaleY(1.15);
+      }
+    }
+
+    /* Полоса "заваривания" вверху страницы — сигнатурный элемент, JS обновляет ширину */
+    #steep-bar {
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink font-body">
+
+  <!-- СИГНАТУРНЫЙ ЭЛЕМЕНТ: индикатор заваривания вместо банального progress bar -->
+  <div class="fixed top-0 left-0 w-full h-1 bg-celadon/20 z-50">
+    <div id="steep-bar" class="h-full bg-gradient-to-r from-leaf to-amber"></div>
+  </div>
+
+  <!-- NAV: sticky, меняет фон при скролле через JS-класс, не через :hover трюки -->
+  <header id="site-nav" class="fixed top-1 left-0 w-full z-40 transition-colors duration-300">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-5">
+      <a href="#top" class="font-eyebrow text-sm tracking-widest text-leaf">ЧАЙНАЯ ИВА</a>
+      <ul class="hidden md:flex gap-8 font-body text-sm">
+        <li><a href="#about" class="hover:text-amber transition-colors">О нас</a></li>
+        <li><a href="#menu" class="hover:text-amber transition-colors">Меню</a></li>
+        <li><a href="#place" class="hover:text-amber transition-colors">Где мы/Контакты</a></li>
+        <!--<li><a href="#contact" class="hover:text-amber transition-colors"></a></li>!-->
+        <button href="ButtonLangRU" class="hover:text-amber transition-colors">RU </button>
+        <button href="ButtonLangENG" class="hover:text-amber transition-colors">ENG </button>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center pt-24">
+
+      <div>
+        <!--<p class="font-eyebrow text-xs tracking-[0.2em] text-amber mb-4">ТИХОЕ МЕСТО В ГОРОДЕ</p>
+        <h1 class="font-display text-5xl md:text-6xl leading-tight text-ink mb-6">
+          Время замедлить<span class="text-amber italic"> шаг</span>
+          <br>за чашкой чая
+        </h1>
+        <p class="text-lg text-ink/70 mb-8 max-w-md">
+          Ивовая чайная — место, где чай заваривают, а не наливают.
+          Более 40 сортов листового чая, тишина и никакой спешки.
+        </p>
+        !-->
+
+        <h1 data-i18n="hero.title"></h1>
+
+
+
+        <div class="flex gap-4">
+          <a href="#menu"
+            class="bg-leaf text-paper px-6 py-3 rounded-full font-body font-medium hover:bg-ink transition-colors">
+            Смотреть меню
+          </a>
+          <a href="#place"
+            class="border border-ink/20 px-6 py-3 rounded-full font-body hover:border-ink transition-colors">
+            Как нас найти
+          </a>
+        </div>
+      </div>
+
+      <!-- Декоративная чашка с паром — чисто SVG, без картинок -->
+      <div class="relative flex justify-center">
+        <svg viewBox="0 0 200 220" class="w-64 md:w-80">
+          <g class="steam" stroke="#7C8B7A" stroke-width="4" fill="none" stroke-linecap="round">
+            <path d="M70 90 C 60 70, 80 60, 70 40" />
+            <path d="M100 90 C 90 70, 110 60, 100 40" />
+            <path d="M130 90 C 120 70, 140 60, 130 40" />
+          </g>
+          <path d="M40 100 h120 v20 c0 35 -27 55 -60 55 s-60 -20 -60 -55 z" fill="#F7F3E8" stroke="#262019"
+            stroke-width="3" />
+          <path d="M160 110 c25 0 25 40 0 40" fill="none" stroke="#262019" stroke-width="3" />
+          <ellipse cx="100" cy="100" rx="60" ry="10" fill="#A9672B" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-28 bg-card">
+    <div class="max-w-4xl mx-auto px-6 text-center reveal">
+      <p class="font-eyebrow text-xs tracking-[0.2em] text-celadon mb-4">НАША ИСТОРИЯ</p>
+      <h2 class="font-display text-4xl mb-6">Чай — это не напиток, это пауза</h2>
+      <p class="text-ink/70 text-lg leading-relaxed">
+        Мы открылись как место без спешки: без очереди на вынос, без одноразовых стаканов.
+        Каждый чай заваривается отдельно, под конкретный сорт — время, температура воды
+        и посуда у зелёного, чёрного и травяного чая разные. Это не капризность, это уважение к листу.
+      </p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="font-eyebrow text-xs tracking-[0.2em] text-amber mb-4 text-center reveal">МЕНЮ</p>
+      <h2 class="font-display text-4xl text-center mb-16 reveal">Что заварим сегодня</h2>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="reveal bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <div class="w-full h-40 rounded-xl mb-4 bg-leaf/20 flex items-center justify-center">
+            <span class="font-eyebrow text-xs text-leaf/60">ФОТО: зелёный чай</span>
+          </div>
+          <h3 class="font-display text-xl mb-2">Зелёный чай</h3>
+          <p class="text-sm text-ink/60 mb-4">Лунцзин, Сенча, Ганпаудер</p>
+          <p class="font-eyebrow text-amber">от 18 zł</p>
+        </div>
+
+        <div class="reveal bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <div class="w-full h-40 rounded-xl mb-4 bg-amber/20 flex items-center justify-center">
+            <span class="font-eyebrow text-xs text-amber/70">ФОТО: чёрный чай</span>
+          </div>
+          <h3 class="font-display text-xl mb-2">Чёрный чай</h3>
+          <p class="text-sm text-ink/60 mb-4">Дянь Хун, Кимун, Ассам</p>
+          <p class="font-eyebrow text-amber">от 16 zł</p>
+        </div>
+
+        <div class="reveal bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <div class="w-full h-40 rounded-xl mb-4 bg-celadon/20 flex items-center justify-center">
+            <span class="font-eyebrow text-xs text-celadon/70">ФОТО: травяной сбор</span>
+          </div>
+          <h3 class="font-display text-xl mb-2">Травяные сборы</h3>
+          <p class="text-sm text-ink/60 mb-4">Иван-чай, мята, ромашка</p>
+          <p class="font-eyebrow text-amber">от 14 zł</p>
+        </div>
+
+        <div class="reveal bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <div class="w-full h-40 rounded-xl mb-4 bg-ink/10 flex items-center justify-center">
+            <span class="font-eyebrow text-xs text-ink/50">ФОТО: десерты</span>
+          </div>
+          <h3 class="font-display text-xl mb-2">К чаю</h3>
+          <p class="text-sm text-ink/60 mb-4">Тарталетки, мочи, сушки</p>
+          <p class="font-eyebrow text-amber">от 12 zł</p>
+        </div>
+
+      </div>
+
+      <p class="text-center text-sm text-ink/40 mt-10">
+        * Меню — заглушка. Замени карточки на реальные позиции, когда получишь список от чайной.
+      </p>
+    </div>
+  </section>
+
+  <!-- PLACE / MAP -->
+  <section id="place" class="py-28 bg-card">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="font-eyebrow text-xs tracking-[0.2em] text-celadon mb-4">ГДЕ МЫ</p>
+        <h2 class="font-display text-4xl mb-6">Заходите на чай</h2>
+        <p class="text-ink/70 mb-2">ul. Przykładowa 12, Warszawa</p>
+        <p class="text-ink/70 mb-2">Пн–Вс: 10:00–21:00</p>
+        <p class="text-ink/70">+48 000 000 000</p>
+      </div>
+
+      <!-- Google Maps embed — бесплатный iframe, ключ API не нужен.
+           Замени src на свой: Google Maps → Поделиться → Встроить карту → скопировать iframe src -->
+      <div class="reveal rounded-2xl overflow-hidden shadow-lg h-80">
+        <!--Place where exactly is this cafe-->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4885.24183661468!2d21.007266601675244!3d52.25026882615132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ecce8b38e8545%3A0xc084215f50833b05!2sSame%20Fusy.%20Tea%20Room%20and%20Cafe!5e0!3m2!1sru!2spl!4v1783721086344!5m2!1sru!2spl"
+          width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact" class="py-16 bg-ink text-paper">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+      <span class="font-eyebrow text-sm tracking-widest">ЧАЙНАЯ ИВА</span>
+      <p class="text-paper/50 text-sm">© 2026 Чайная Ива. Заглушка для учебного проекта.</p>
+    </div>
+  </footer>
+
+  <script>
+    // === 1. Sticky nav: меняем фон после того как проскроллили héro ===
+    const nav = document.getElementById('site-nav');
+    const steepBar = document.getElementById('steep-bar');
+
+    function onScroll() {
+      // Фон навбара — только когда ушли из hero-зоны
+      if (window.scrollY > 80) {
+        nav.classList.add('bg-paper/90', 'backdrop-blur-sm', 'shadow-sm');
+      } else {
+        nav.classList.remove('bg-paper/90', 'backdrop-blur-sm', 'shadow-sm');
+      }
+
+      // Сигнатурная полоса "заваривания" — процент прокрутки страницы
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      steepBar.style.width = percent + '%';
+    }
+
+    // scroll-событие срабатывает очень часто — на реальном проекте это стоит
+    // "throttle"-ить (например через requestAnimationFrame), для скелета хватит и так
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    // === 2. Scroll-reveal через IntersectionObserver ===
+    // Это современный и производительный способ узнать "элемент показался на экране",
+    // без ручного вычисления getBoundingClientRect() на каждый скролл.
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target); // анимация один раз, не при каждом скролле обратно
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+
+</html>
