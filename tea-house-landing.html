@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Чайная Ива — тихое место для чая</title>
+  <title>Herbata Iwa — spokojne miejsce na herbatę</title>
 
   <!-- Google Fonts: три роли — display / eyebrow / body. Все три поддерживают кириллицу, проверь это сам при выборе других шрифтов -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -141,10 +141,13 @@
         <li><a href="#menu" class="hover:text-amber transition-colors">Меню</a></li>
         <li><a href="#place" class="hover:text-amber transition-colors">Где мы/Контакты</a></li>
         <!--<li><a href="#contact" class="hover:text-amber transition-colors"></a></li>!-->
-        <button href="ButtonLangRU" class="hover:text-amber transition-colors">RU </button>
-        <button href="ButtonLangENG" class="hover:text-amber transition-colors">ENG </button>
       </ul>
     </nav>
+    <div class="Button">
+      <button type="buttonLanguage" onclick="setLanguage('en')" class="hover:text-amber transition-colors">ENG
+      </button>
+    </div>
+
   </header>
 
   <!-- HERO -->
@@ -152,16 +155,16 @@
     <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center pt-24">
 
       <div>
-        <!--<p class="font-eyebrow text-xs tracking-[0.2em] text-amber mb-4">ТИХОЕ МЕСТО В ГОРОДЕ</p>
+        <p class="font-eyebrow text-xs tracking-[0.2em] text-amber mb-4">Ciche miejsce w mieście</p>
         <h1 class="font-display text-5xl md:text-6xl leading-tight text-ink mb-6">
-          Время замедлить<span class="text-amber italic"> шаг</span>
-          <br>за чашкой чая
+          Czas zwolnić<span class="text-amber italic"> krok</span>
+          <br>przy filiżance herbaty
         </h1>
         <p class="text-lg text-ink/70 mb-8 max-w-md">
-          Ивовая чайная — место, где чай заваривают, а не наливают.
-          Более 40 сортов листового чая, тишина и никакой спешки.
+          Ivova Chayna — miejsce, gdzie herbatę parzy się, a nie nalewa.
+          Ponad 40 rodzajów herbaty liściastej, cisza i brak pośpiechu.
         </p>
-        !-->
+
 
         <h1 data-i18n="hero.title"></h1>
 
@@ -293,44 +296,11 @@
     </div>
   </footer>
 
-  <script>
-    // === 1. Sticky nav: меняем фон после того как проскроллили héro ===
-    const nav = document.getElementById('site-nav');
-    const steepBar = document.getElementById('steep-bar');
 
-    function onScroll() {
-      // Фон навбара — только когда ушли из hero-зоны
-      if (window.scrollY > 80) {
-        nav.classList.add('bg-paper/90', 'backdrop-blur-sm', 'shadow-sm');
-      } else {
-        nav.classList.remove('bg-paper/90', 'backdrop-blur-sm', 'shadow-sm');
-      }
 
-      // Сигнатурная полоса "заваривания" — процент прокрутки страницы
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-      steepBar.style.width = percent + '%';
-    }
 
-    // scroll-событие срабатывает очень часто — на реальном проекте это стоит
-    // "throttle"-ить (например через requestAnimationFrame), для скелета хватит и так
-    window.addEventListener('scroll', onScroll);
-    onScroll();
 
-    // === 2. Scroll-reveal через IntersectionObserver ===
-    // Это современный и производительный способ узнать "элемент показался на экране",
-    // без ручного вычисления getBoundingClientRect() на каждый скролл.
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          revealObserver.unobserve(entry.target); // анимация один раз, не при каждом скролле обратно
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-  </script>
+  <script src="main.js"></script>
 
 </body>
 
