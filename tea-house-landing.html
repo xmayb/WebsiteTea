@@ -135,18 +135,25 @@
   <!-- NAV: sticky, меняет фон при скролле через JS-класс, не через :hover трюки -->
   <header id="site-nav" class="fixed top-1 left-0 w-full z-40 transition-colors duration-300">
     <nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-5">
-      <a href="#top" class="font-eyebrow text-sm tracking-widest text-leaf">ЧАЙНАЯ ИВА</a>
+      <a href="#top" class="font-eyebrow text-sm tracking-widest text-leaf">Same Fusy</a>
       <ul class="hidden md:flex gap-8 font-body text-sm">
-        <li><a href="#about" class="hover:text-amber transition-colors">О нас</a></li>
-        <li><a href="#menu" class="hover:text-amber transition-colors">Меню</a></li>
-        <li><a href="#place" class="hover:text-amber transition-colors">Где мы/Контакты</a></li>
+        <li><a data-i18n="nav.about" href="#about" class="hover:text-amber transition-colors">O nas </a></li>
+        <li><a data-i18n="nav.menu" href="#menu" class="hover:text-amber transition-colors">Menu </a></li>
+        <li><a data-i18n="nav.location" href="#place" class="hover:text-amber transition-colors">Gdzie
+            jesteśmy/Kontakt</a>
+        </li>
         <!--<li><a href="#contact" class="hover:text-amber transition-colors"></a></li>!-->
+        <div class="button">
+
+          <button type="button" onclick="setLanguage('en')"
+            class="hover:text-amber transition-colors pb-2 border-2 border-solid border-gray-500">ENG
+          </button>
+        </div>
       </ul>
     </nav>
-    <div class="Button">
-      <button type="buttonLanguage" onclick="setLanguage('en')" class="hover:text-amber transition-colors">ENG
-      </button>
-    </div>
+
+
+
 
   </header>
 
@@ -155,29 +162,28 @@
     <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center pt-24">
 
       <div>
-        <p class="font-eyebrow text-xs tracking-[0.2em] text-amber mb-4">Ciche miejsce w mieście</p>
-        <h1 class="font-display text-5xl md:text-6xl leading-tight text-ink mb-6">
-          Czas zwolnić<span class="text-amber italic"> krok</span>
-          <br>przy filiżance herbaty
-        </h1>
-        <p class="text-lg text-ink/70 mb-8 max-w-md">
+        <p data-i18n="nav.quiet" class="font-eyebrow text-xs tracking-[0.2em] text-amber mb-4">Ciche miejsce w mieście
+        </p>
+        <h1 data-i18n="hero.title" class="font-display text-5xl md:text-6xl leading-tight text-ink mb-6">Czas
+          zwolnić<span class="text-amber italic"> krok</span><br>przy filiżance herbaty</h1>
+        <p data-i18n="nav.informationAboutTea" class="text-lg text-ink/70 mb-8 max-w-md">
           Ivova Chayna — miejsce, gdzie herbatę parzy się, a nie nalewa.
           Ponad 40 rodzajów herbaty liściastej, cisza i brak pośpiechu.
         </p>
 
 
-        <h1 data-i18n="hero.title"></h1>
+
 
 
 
         <div class="flex gap-4">
-          <a href="#menu"
+          <a data-i18n="nav.menu" href="#menu"
             class="bg-leaf text-paper px-6 py-3 rounded-full font-body font-medium hover:bg-ink transition-colors">
-            Смотреть меню
+            Zobacz menu
           </a>
-          <a href="#place"
+          <a data-i18n="nav.about" href="#location"
             class="border border-ink/20 px-6 py-3 rounded-full font-body hover:border-ink transition-colors">
-            Как нас найти
+            Jak nas znaleźć
           </a>
         </div>
       </div>
@@ -192,8 +198,9 @@
           </g>
           <path d="M40 100 h120 v20 c0 35 -27 55 -60 55 s-60 -20 -60 -55 z" fill="#F7F3E8" stroke="#262019"
             stroke-width="3" />
-          <path d="M160 110 c25 0 25 40 0 40" fill="none" stroke="#262019" stroke-width="3" />
-          <ellipse cx="100" cy="100" rx="60" ry="10" fill="#A9672B" />
+          <path d="M160 110 c30 0 25 30 -9 40" fill="none" stroke="#262019" stroke-width="3" />
+          <!--ручку для чашки я исправил на -9 а было 0-->
+          <ellipse cx="100" cy="100" rx="60" ry="7" fill="#A9672B" />
         </svg>
       </div>
     </div>
@@ -202,12 +209,12 @@
   <!-- ABOUT -->
   <section id="about" class="py-28 bg-card">
     <div class="max-w-4xl mx-auto px-6 text-center reveal">
-      <p class="font-eyebrow text-xs tracking-[0.2em] text-celadon mb-4">НАША ИСТОРИЯ</p>
-      <h2 class="font-display text-4xl mb-6">Чай — это не напиток, это пауза</h2>
-      <p class="text-ink/70 text-lg leading-relaxed">
-        Мы открылись как место без спешки: без очереди на вынос, без одноразовых стаканов.
-        Каждый чай заваривается отдельно, под конкретный сорт — время, температура воды
-        и посуда у зелёного, чёрного и травяного чая разные. Это не капризность, это уважение к листу.
+      <p data-i18n="section.history" class="font-eyebrow text-xs tracking-[0.2em] text-celadon mb-4">NASZA HISTORIA </p>
+      <h2 data-i18n="section.tea" class="font-display text-4xl mb-6">Herbata to nie napój, to pauza</h2>
+      <p data-i18n="section.teaInformation" class="text-ink/70 text-lg leading-relaxed">
+        Otworzyliśmy się jako miejsce bez pośpiechu: bez kolejek na wynos i bez jednorazowych kubków. Każdą herbatę
+        parzymy indywidualnie, dopasowując proces do konkretnej odmiany — zielona, czarna czy ziołowa wymagają innego
+        czasu, temperatury wody i naczyń. To nie fanaberia, to szacunek do liścia.
       </p>
     </div>
   </section>
@@ -215,8 +222,9 @@
   <!-- MENU -->
   <section id="menu" class="py-28">
     <div class="max-w-6xl mx-auto px-6">
-      <p class="font-eyebrow text-xs tracking-[0.2em] text-amber mb-4 text-center reveal">МЕНЮ</p>
-      <h2 class="font-display text-4xl text-center mb-16 reveal">Что заварим сегодня</h2>
+      <p data-i18n="section.menu" class="font-eyebrow text-xs tracking-[0.2em] text-amber mb-4 text-center reveal">MENU
+      </p>
+      <h2 data-i18n="section.brew" class="font-display text-4xl text-center mb-16 reveal">Co parzymy dzisiaj?</h2>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
@@ -224,36 +232,36 @@
           <div class="w-full h-40 rounded-xl mb-4 bg-leaf/20 flex items-center justify-center">
             <span class="font-eyebrow text-xs text-leaf/60">ФОТО: зелёный чай</span>
           </div>
-          <h3 class="font-display text-xl mb-2">Зелёный чай</h3>
-          <p class="text-sm text-ink/60 mb-4">Лунцзин, Сенча, Ганпаудер</p>
-          <p class="font-eyebrow text-amber">от 18 zł</p>
+          <h3 data-i18n="section.greenTea" class="font-display text-xl mb-2">Zielona herbata</h3>
+          <p data-i18n="section.produced" class="text-sm text-ink/60 mb-4">Лунцзин, Сенча, Ганпаудер</p>
+          <p data-i18n="section.price" class="font-eyebrow text-amber">от 18 zł</p>
         </div>
 
         <div class="reveal bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
           <div class="w-full h-40 rounded-xl mb-4 bg-amber/20 flex items-center justify-center">
             <span class="font-eyebrow text-xs text-amber/70">ФОТО: чёрный чай</span>
           </div>
-          <h3 class="font-display text-xl mb-2">Чёрный чай</h3>
+          <h3 data-i18n="section.blackTea" class="font-display text-xl mb-2">Czarna herbata</h3>
           <p class="text-sm text-ink/60 mb-4">Дянь Хун, Кимун, Ассам</p>
-          <p class="font-eyebrow text-amber">от 16 zł</p>
+          <p data-i18n="section.price" class="font-eyebrow text-amber">от 16 zł</p>
         </div>
 
         <div class="reveal bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
           <div class="w-full h-40 rounded-xl mb-4 bg-celadon/20 flex items-center justify-center">
             <span class="font-eyebrow text-xs text-celadon/70">ФОТО: травяной сбор</span>
           </div>
-          <h3 class="font-display text-xl mb-2">Травяные сборы</h3>
+          <h3 data-i18n="section.blandsTea" class="font-display text-xl mb-2">Napary ziołowe</h3>
           <p class="text-sm text-ink/60 mb-4">Иван-чай, мята, ромашка</p>
-          <p class="font-eyebrow text-amber">от 14 zł</p>
+          <p data-i18n="section.prince" class="font-eyebrow text-amber">от 14 zł</p>
         </div>
 
         <div class="reveal bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
           <div class="w-full h-40 rounded-xl mb-4 bg-ink/10 flex items-center justify-center">
             <span class="font-eyebrow text-xs text-ink/50">ФОТО: десерты</span>
           </div>
-          <h3 class="font-display text-xl mb-2">К чаю</h3>
+          <h3 data-i18n="section.desserts" class="font-display text-xl mb-2">Do herbaty</h3>
           <p class="text-sm text-ink/60 mb-4">Тарталетки, мочи, сушки</p>
-          <p class="font-eyebrow text-amber">от 12 zł</p>
+          <p data-i18n="section.price" class="font-eyebrow text-amber">от 12 zł</p>
         </div>
 
       </div>
@@ -291,8 +299,8 @@
   <!-- CONTACT / FOOTER -->
   <footer id="contact" class="py-16 bg-ink text-paper">
     <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-      <span class="font-eyebrow text-sm tracking-widest">ЧАЙНАЯ ИВА</span>
-      <p class="text-paper/50 text-sm">© 2026 Чайная Ива. Заглушка для учебного проекта.</p>
+      <span class="font-eyebrow text-sm tracking-widest">Same Fusy</span>
+      <p class="text-paper/50 text-sm">© 2026 Same Fusy.</p>
     </div>
   </footer>
 

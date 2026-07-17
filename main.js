@@ -37,35 +37,25 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 
 //Добавление RUS, ENG языков на сайтc
+fetch('transletions.json')
+  .then(res => res.json())
+  .then(data => {
+    window.translations = data;
+    setLanguage(localStorage.getItem('lang') || 'pl');
+  })
 
-const translations = {
-  pl: {
-    "hero.title": "Czas zwolnić przy filiżance herbaty",
-    "nav.menu": "Menu",
-    "nav.about": "O nas",
-  },
-  en: {
-    "hero.title": "Time to slow down over tea",
-    "nav.menu": "Menu",
-    "nav.about": "About",
-  },
-  ru: {
-    "hero.title": "Время замедлить шаг за чашкой чая",
-    "nav.menu": "Меню",
-    "nav.about": "О нас",
-  }
-};
 
 function setLanguage(lang) {
+  if (!translations[lang]) return;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (translations[lang][key]) el.textContent = translations[lang][key];
+    if (translations[lang][key]) el.innerHTML = translations[lang][key];
   });
   document.documentElement.lang = lang;
   localStorage.setItem('lang', lang);
 }
 
 
-setLanguage(localStorage.getItem('lang') || 'en');
+setLanguage(localStorage.getItem('lang') || 'pl');
 
 

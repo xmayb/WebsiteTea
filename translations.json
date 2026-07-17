@@ -1,0 +1,31 @@
+{
+  "pl": {
+    "hero.title": "Czas zwolnić<span class='text-amber italic'> krok</span><br>przy filiżance herbaty",
+    "nav.menu": "Menu",
+    "nav.about": "O nas"
+  },
+  "en": {
+    "hero.title": "Time to slow<span class='text-amber italic'> down</span><br>over tea",
+    "nav.menu": "Menu",
+    "nav.about": "About",
+    "nav.location": "Location",
+    "nav.quiet": "A quiet place in the city",
+    "nav.informationAboutTea": "Ivova Chayna — a place where tea is brewed, not just poured. Over 40 types of loose-leaf tea, silence, and no rush",
+    "section.history": "OUR HISTORY",
+    "section.tea": "Tea is not a drink, it's a pause. ",
+    "section.teaInformation": "We opened as a place with no rush: no takeaway lines, no disposable cups. Every tea is brewed individually, tailored to its specific variety — green, black, and herbal teas all require different times, water temperatures, and teaware. This is not a whim; it is respect for the leaf.",
+    "section.menu": "MENU",
+    "section.brew": "What are we brewing today?",
+    "section.greenTea": "Green Tea",
+    "section.produced": "Somewhere so",
+    "section.price": "from 18 zł",
+    "section.blackTea": "Black Tea",
+    "section.blendsTea": "Blends Tea",
+    "section.desserts": "Desserts"
+  },
+  "ru": {
+    "hero.title": "Время замедлить<span class='text-amber italic'> шаг</span><br>за чашкой чая",
+    "nav.menu": "Меню",
+    "nav.about": "О нас"
+  }
+}
