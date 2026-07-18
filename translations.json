@@ -1,8 +1,22 @@
 {
   "pl": {
-    "hero.title": "Czas zwolnić<span class='text-amber italic'> krok</span><br>przy filiżance herbaty",
+    "hero.title": "Czas zwolnić<span class='text-amber italic'> tempo</span><br>przy herbacie",
     "nav.menu": "Menu",
-    "nav.about": "O nas"
+    "nav.about": "O nas",
+    "nav.location": "Lokalizacja",
+    "nav.quiet": "Ciche miejsce w mieście",
+    "nav.informationAboutTea": "Ivova Czajna — miejsce, w którym herbatę się parzy, a nie tylko nalewa. Ponad 40 rodzajów herbat liściastych, cisza i brak pośpiechu",
+    "section.history": "NASZA HISTORIA",
+    "section.tea": "Herbata to nie napój, to chwila wytchnienia.",
+    "section.teaInformation": "Otworzyliśmy to miejsce z myślą o braku pośpiechu: nie ma u nas kolejek na wynos ani jednorazowych kubków. Każda herbata jest parzona indywidualnie, z uwzględnieniem specyfiki jej odmiany — herbaty zielone, czarne i ziołowe wymagają innego czasu, temperatury wody oraz naczyń. To nie fanaberia, to szacunek do liścia.",
+    "section.menu": "MENU",
+    "section.brew": "Co dzisiaj parzymy?",
+    "section.greenTea": "Zielona herbata",
+    "section.produced": "Skądś tam",
+    "section.price": "od 18 zł",
+    "section.blackTea": "Czarna herbata",
+    "section.blendsTea": "Mieszanki herbaciane",
+    "section.desserts": "Desery"
   },
   "en": {
     "hero.title": "Time to slow<span class='text-amber italic'> down</span><br>over tea",
@@ -24,8 +38,22 @@
     "section.desserts": "Desserts"
   },
   "ru": {
-    "hero.title": "Время замедлить<span class='text-amber italic'> шаг</span><br>за чашкой чая",
+    "hero.title": "Время замедлить<span class='text-amber italic'> ход</span><br>за чаем",
     "nav.menu": "Меню",
-    "nav.about": "О нас"
+    "nav.about": "О нас",
+    "nav.location": "Локация",
+    "nav.quiet": "Тихое место в городе",
+    "nav.informationAboutTea": "Ивова Чайная — место, где чай заваривают, а не просто наливают. Более 40 видов рассыпного чая, тишина и никакой спешки",
+    "section.history": "НАША ИСТОРИЯ",
+    "section.tea": "Чай — это не напиток, это пауза.",
+    "section.teaInformation": "Мы открылись как пространство без суеты: никаких очередей «с собой» и одноразовых стаканчиков. Каждый чай заваривается индивидуально, подбираясь под конкретный сорт — зеленый, черный и травяной чай требуют разного времени, температуры воды и посуды. Это не прихоть, это уважение к листу.",
+    "section.menu": "МЕНЮ",
+    "section.brew": "Что завариваем сегодня?",
+    "section.greenTea": "Зеленый чай",
+    "section.produced": "Откуда-то оттуда",
+    "section.price": "от 18 zł",
+    "section.blackTea": "Черный чай",
+    "section.blendsTea": "Чайные купажи",
+    "section.desserts": "Десерты"
   }
 }

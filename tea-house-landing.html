@@ -136,19 +136,19 @@
   <header id="site-nav" class="fixed top-1 left-0 w-full z-40 transition-colors duration-300">
     <nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-5">
       <a href="#top" class="font-eyebrow text-sm tracking-widest text-leaf">Same Fusy</a>
-      <ul class="hidden md:flex gap-8 font-body text-sm">
+      <ul class=" md:flex gap-8 font-body text-sm">
         <li><a data-i18n="nav.about" href="#about" class="hover:text-amber transition-colors">O nas </a></li>
         <li><a data-i18n="nav.menu" href="#menu" class="hover:text-amber transition-colors">Menu </a></li>
         <li><a data-i18n="nav.location" href="#place" class="hover:text-amber transition-colors">Gdzie
             jesteśmy/Kontakt</a>
         </li>
         <!--<li><a href="#contact" class="hover:text-amber transition-colors"></a></li>!-->
-        <div class="button">
 
-          <button type="button" onclick="setLanguage('en')"
-            class="hover:text-amber transition-colors pb-2 border-2 border-solid border-gray-500">ENG
-          </button>
-        </div>
+
+        <button id="lang-toggle" type="button" onclick="nextLanguage()"
+          class="hover:text-amber transition-colors pb-2 border-2 border-solid border-gray-500">ENG
+        </button>
+
       </ul>
     </nav>
 

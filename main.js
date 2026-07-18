@@ -2,6 +2,42 @@
 const nav = document.getElementById('site-nav');
 const steepBar = document.getElementById('steep-bar');
 
+function setLanguage(lang) {
+  if (!window.translations || !window.translations[lang]) return;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (window.translations[lang][key]) el.innerHTML = window.translations[lang][key];
+  });
+  document.documentElement.lang = lang;
+  localStorage.setItem('lang', lang);
+}
+
+function updateLangButtonLabel(lang) {
+  const labels = { pl: 'PL', en: 'EN', ru: 'RU' };
+  const btn = document.getElementById('lang-toggle');
+  if (btn) btn.textContent = labels[lang];
+}
+
+const languageCycle = ['pl', 'en', 'ru'];
+
+function nextLanguage() {
+  const current = localStorage.getItem('lang');
+  const currentIndex = languageCycle.indexOf(current);
+  const nextIndex = (currentIndex + 1) % languageCycle.length;
+  const next = languageCycle[nextIndex];
+  setLanguage(next);
+  updateLangButtonLabel(next);
+}
+
+fetch('translations.json')
+  .then(res => res.json())
+  .then(data => {
+    window.translations = data;
+    const startLang = localStorage.getItem('lang') || 'en';
+    setLanguage(startLang);
+    updateLangButtonLabel(startLang);
+  });
+
 function onScroll() {
   // Фон навбара — только когда ушли из hero-зоны
   if (window.scrollY > 80) {
@@ -36,26 +72,6 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 
-//Добавление RUS, ENG языков на сайтc
-fetch('transletions.json')
-  .then(res => res.json())
-  .then(data => {
-    window.translations = data;
-    setLanguage(localStorage.getItem('lang') || 'pl');
-  })
 
-
-function setLanguage(lang) {
-  if (!translations[lang]) return;
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (translations[lang][key]) el.innerHTML = translations[lang][key];
-  });
-  document.documentElement.lang = lang;
-  localStorage.setItem('lang', lang);
-}
-
-
-setLanguage(localStorage.getItem('lang') || 'pl');
 
 
