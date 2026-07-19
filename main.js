@@ -71,6 +71,14 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+//Modal window
+function openModal() {
+  document.getElementById('myModal').classList.remove('hidden');
+}
+function closeModal() {
+  document.getElementById('myModal').classList.add('hidden');
+}
+
 
 
 

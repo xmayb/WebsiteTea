@@ -145,8 +145,8 @@
         <!--<li><a href="#contact" class="hover:text-amber transition-colors"></a></li>!-->
 
 
-        <button id="lang-toggle" type="button" onclick="nextLanguage()"
-          class="hover:text-amber transition-colors pb-2 border-2 border-solid border-gray-500">ENG
+        <button id="lang-toggle" type="button" onclick="nextLanguage()" aria-label="Zmień język strony"
+          class="hover:text-amber transition-colors pb-2 border-2 border-solid border-gray-500">PL
         </button>
 
       </ul>
@@ -181,7 +181,7 @@
             class="bg-leaf text-paper px-6 py-3 rounded-full font-body font-medium hover:bg-ink transition-colors">
             Zobacz menu
           </a>
-          <a data-i18n="nav.about" href="#location"
+          <a data-i18n="nav.about" href="#about"
             class="border border-ink/20 px-6 py-3 rounded-full font-body hover:border-ink transition-colors">
             Jak nas znaleźć
           </a>
@@ -220,6 +220,7 @@
   </section>
 
   <!-- MENU -->
+  <!-- MENU -->
   <section id="menu" class="py-28">
     <div class="max-w-6xl mx-auto px-6">
       <p data-i18n="section.menu" class="font-eyebrow text-xs tracking-[0.2em] text-amber mb-4 text-center reveal">MENU
@@ -228,46 +229,170 @@
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        <div class="reveal bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+        <!-- КАРТОЧКА 1: зелёный чай — кнопка+модалка внутри одной пары тегов -->
+        <div
+          class="reveal relative bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <button onclick="document.getElementById('modal-green').showModal()"
+            class="absolute inset-0 z-10 w-full h-full opacity-0 cursor-pointer">Otwórz kartę zielonej herbaty</button>
           <div class="w-full h-40 rounded-xl mb-4 bg-leaf/20 flex items-center justify-center">
-            <span class="font-eyebrow text-xs text-leaf/60">ФОТО: зелёный чай</span>
+            <span data-i18n="menu.green.photo" class="font-eyebrow text-xs text-leaf/60">ZDJĘCIE: zielona herbata</span>
           </div>
-          <h3 data-i18n="section.greenTea" class="font-display text-xl mb-2">Zielona herbata</h3>
-          <p data-i18n="section.produced" class="text-sm text-ink/60 mb-4">Лунцзин, Сенча, Ганпаудер</p>
-          <p data-i18n="section.price" class="font-eyebrow text-amber">от 18 zł</p>
+          <h3 data-i18n="menu.green.title" class="font-display text-xl mb-2">Zielona herbata</h3>
+          <p data-i18n="menu.green.desc" class="text-sm text-ink/60 mb-4">Longjing, Sencha, Gunpowder</p>
+          <p data-i18n="menu.green.price" class="font-eyebrow text-amber">od 18 zł</p>
         </div>
+        <dialog id="modal-green"
+          class="backdrop:bg-ink/60 backdrop:backdrop-blur-sm p-0 rounded-2xl shadow-2xl max-w-md w-full border border-ink/10 bg-card">
+          <div class="relative h-48 w-full bg-leaf/20 flex items-center justify-center">
+            <span class="font-eyebrow text-xs text-leaf/60">ZDJĘCIE: zielona herbata</span>
+            <button onclick="document.getElementById('modal-green').close()"
+              class="absolute top-4 right-4 bg-paper/80 backdrop-blur-md text-ink hover:text-amber p-2 rounded-full shadow-md transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6">
+            <span class="font-eyebrow text-xs tracking-widest text-celadon uppercase">Herbata liściasta</span>
+            <h3 class="font-display text-2xl text-ink mt-1 mb-2">Zielona herbata</h3>
+            <p class="text-ink/70 text-sm leading-relaxed mb-6">Longjing, Sencha, Gunpowder — delikatny, roślinny smak,
+              parzony w niższej temperaturze niż czarna herbata.</p>
+            <div class="flex items-center justify-between pt-4 border-t border-ink/10">
+              <span class="font-eyebrow text-xl text-amber">od 18 zł</span>
+              <div class="flex gap-2">
+                <button onclick="document.getElementById('modal-green').close()"
+                  class="px-4 py-2.5 text-sm text-ink/50 hover:text-ink transition">Anuluj</button>
+                <button onclick="document.getElementById('modal-green').close()"
+                  class="px-6 py-2.5 bg-leaf hover:bg-ink text-paper font-medium rounded-full transition-all active:scale-95">Zamów</button>
+              </div>
+            </div>
+          </div>
+        </dialog>
 
-        <div class="reveal bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+        <!-- КАРТОЧКА 2: чёрный чай -->
+        <div
+          class="reveal relative bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <button onclick="document.getElementById('modal-black').showModal()"
+            class="absolute inset-0 z-10 w-full h-full opacity-0 cursor-pointer">Otwórz kartę czarnej herbaty</button>
           <div class="w-full h-40 rounded-xl mb-4 bg-amber/20 flex items-center justify-center">
-            <span class="font-eyebrow text-xs text-amber/70">ФОТО: чёрный чай</span>
+            <span data-i18n="menu.black.photo" class="font-eyebrow text-xs text-amber/70">ZDJĘCIE: czarna herbata</span>
           </div>
-          <h3 data-i18n="section.blackTea" class="font-display text-xl mb-2">Czarna herbata</h3>
-          <p class="text-sm text-ink/60 mb-4">Дянь Хун, Кимун, Ассам</p>
-          <p data-i18n="section.price" class="font-eyebrow text-amber">от 16 zł</p>
+          <h3 data-i18n="menu.black.title" class="font-display text-xl mb-2">Czarna herbata</h3>
+          <p data-i18n="menu.black.desc" class="text-sm text-ink/60 mb-4">Dian Hong, Keemun, Assam</p>
+          <p data-i18n="menu.black.price" class="font-eyebrow text-amber">od 16 zł</p>
         </div>
+        <dialog id="modal-black"
+          class="backdrop:bg-ink/60 backdrop:backdrop-blur-sm p-0 rounded-2xl shadow-2xl max-w-md w-full border border-ink/10 bg-card">
+          <div class="relative h-48 w-full bg-amber/20 flex items-center justify-center">
+            <span class="font-eyebrow text-xs text-amber/70">ZDJĘCIE: czarna herbata</span>
+            <button onclick="document.getElementById('modal-black').close()"
+              class="absolute top-4 right-4 bg-paper/80 backdrop-blur-md text-ink hover:text-amber p-2 rounded-full shadow-md transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6">
+            <span class="font-eyebrow text-xs tracking-widest text-celadon uppercase">Herbata liściasta</span>
+            <h3 class="font-display text-2xl text-ink mt-1 mb-2">Czarna herbata</h3>
+            <p class="text-ink/70 text-sm leading-relaxed mb-6">Dian Hong, Keemun, Assam — mocny, głęboki smak, parzony
+              we wrzącej wodzie.</p>
+            <div class="flex items-center justify-between pt-4 border-t border-ink/10">
+              <span class="font-eyebrow text-xl text-amber">od 16 zł</span>
+              <div class="flex gap-2">
+                <button onclick="document.getElementById('modal-black').close()"
+                  class="px-4 py-2.5 text-sm text-ink/50 hover:text-ink transition">Anuluj</button>
+                <button onclick="document.getElementById('modal-black').close()"
+                  class="px-6 py-2.5 bg-leaf hover:bg-ink text-paper font-medium rounded-full transition-all active:scale-95">Zamów</button>
+              </div>
+            </div>
+          </div>
+        </dialog>
 
-        <div class="reveal bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+        <!-- КАРТОЧКА 3: травяные сборы -->
+        <div
+          class="reveal relative bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <button onclick="document.getElementById('modal-herbal').showModal()"
+            class="absolute inset-0 z-10 w-full h-full opacity-0 cursor-pointer">Otwórz kartę ziół</button>
           <div class="w-full h-40 rounded-xl mb-4 bg-celadon/20 flex items-center justify-center">
-            <span class="font-eyebrow text-xs text-celadon/70">ФОТО: травяной сбор</span>
+            <span data-i18n="menu.herbal.photo" class="font-eyebrow text-xs text-celadon/70">ZDJĘCIE: zioła</span>
           </div>
-          <h3 data-i18n="section.blandsTea" class="font-display text-xl mb-2">Napary ziołowe</h3>
-          <p class="text-sm text-ink/60 mb-4">Иван-чай, мята, ромашка</p>
-          <p data-i18n="section.prince" class="font-eyebrow text-amber">от 14 zł</p>
+          <h3 data-i18n="menu.herbal.title" class="font-display text-xl mb-2">Zioła</h3>
+          <p data-i18n="menu.herbal.desc" class="text-sm text-ink/60 mb-4">Iwan-czaj, mięta, rumianek</p>
+          <p data-i18n="menu.herbal.price" class="font-eyebrow text-amber">od 14 zł</p>
         </div>
+        <dialog id="modal-herbal"
+          class="backdrop:bg-ink/60 backdrop:backdrop-blur-sm p-0 rounded-2xl shadow-2xl max-w-md w-full border border-ink/10 bg-card">
+          <div class="relative h-48 w-full bg-celadon/20 flex items-center justify-center">
+            <span class="font-eyebrow text-xs text-celadon/70">ZDJĘCIE: zioła</span>
+            <button onclick="document.getElementById('modal-herbal').close()"
+              class="absolute top-4 right-4 bg-paper/80 backdrop-blur-md text-ink hover:text-amber p-2 rounded-full shadow-md transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6">
+            <span class="font-eyebrow text-xs tracking-widest text-celadon uppercase">Napar ziołowy</span>
+            <h3 class="font-display text-2xl text-ink mt-1 mb-2">Zioła</h3>
+            <p class="text-ink/70 text-sm leading-relaxed mb-6">Iwan-czaj, mięta, rumianek — bez kofeiny, kojący napar
+              na wieczór.</p>
+            <div class="flex items-center justify-between pt-4 border-t border-ink/10">
+              <span class="font-eyebrow text-xl text-amber">od 14 zł</span>
+              <div class="flex gap-2">
+                <button onclick="document.getElementById('modal-herbal').close()"
+                  class="px-4 py-2.5 text-sm text-ink/50 hover:text-ink transition">Anuluj</button>
+                <button onclick="document.getElementById('modal-herbal').close()"
+                  class="px-6 py-2.5 bg-leaf hover:bg-ink text-paper font-medium rounded-full transition-all active:scale-95">Zamów</button>
+              </div>
+            </div>
+          </div>
+        </dialog>
 
-        <div class="reveal bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+        <!-- КАРТОЧКА 4: десерты -->
+        <div
+          class="reveal relative bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <button onclick="document.getElementById('modal-sweets').showModal()"
+            class="absolute inset-0 z-10 w-full h-full opacity-0 cursor-pointer">Otwórz kartę deserów</button>
           <div class="w-full h-40 rounded-xl mb-4 bg-ink/10 flex items-center justify-center">
-            <span class="font-eyebrow text-xs text-ink/50">ФОТО: десерты</span>
+            <span data-i18n="menu.sweets.photo" class="font-eyebrow text-xs text-ink/50">ZDJĘCIE: desery</span>
           </div>
-          <h3 data-i18n="section.desserts" class="font-display text-xl mb-2">Do herbaty</h3>
-          <p class="text-sm text-ink/60 mb-4">Тарталетки, мочи, сушки</p>
-          <p data-i18n="section.price" class="font-eyebrow text-amber">от 12 zł</p>
+          <h3 data-i18n="menu.sweets.title" class="font-display text-xl mb-2">Do herbaty</h3>
+          <p data-i18n="menu.sweets.desc" class="text-sm text-ink/60 mb-4">Tartaletki, mochi, suszone owoce</p>
+          <p data-i18n="menu.sweets.price" class="font-eyebrow text-amber">od 12 zł</p>
         </div>
+        <dialog id="modal-sweets"
+          class="backdrop:bg-ink/60 backdrop:backdrop-blur-sm p-0 rounded-2xl shadow-2xl max-w-md w-full border border-ink/10 bg-card">
+          <div class="relative h-48 w-full bg-ink/10 flex items-center justify-center">
+            <span class="font-eyebrow text-xs text-ink/50">ZDJĘCIE: desery</span>
+            <button onclick="document.getElementById('modal-sweets').close()"
+              class="absolute top-4 right-4 bg-paper/80 backdrop-blur-md text-ink hover:text-amber p-2 rounded-full shadow-md transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6">
+            <span class="font-eyebrow text-xs tracking-widest text-celadon uppercase">Do herbaty</span>
+            <h3 class="font-display text-2xl text-ink mt-1 mb-2">Słodkości</h3>
+            <p class="text-ink/70 text-sm leading-relaxed mb-6">Tartaletki, mochi, suszone owoce — lekka przekąska,
+              dopasowana do herbaty.</p>
+            <div class="flex items-center justify-between pt-4 border-t border-ink/10">
+              <span class="font-eyebrow text-xl text-amber">od 12 zł</span>
+              <div class="flex gap-2">
+                <button onclick="document.getElementById('modal-sweets').close()"
+                  class="px-4 py-2.5 text-sm text-ink/50 hover:text-ink transition">Anuluj</button>
+                <button onclick="document.getElementById('modal-sweets').close()"
+                  class="px-6 py-2.5 bg-leaf hover:bg-ink text-paper font-medium rounded-full transition-all active:scale-95">Zamów</button>
+              </div>
+            </div>
+          </div>
+        </dialog>
 
       </div>
 
-      <p class="text-center text-sm text-ink/40 mt-10">
-        * Меню — заглушка. Замени карточки на реальные позиции, когда получишь список от чайной.
+      <p data-i18n="menu.disclaimer" class="text-center text-sm text-ink/40 mt-10">
+        * Menu przykładowe. Zastąp kartami z prawdziwą ofertą.
       </p>
     </div>
   </section>
@@ -276,11 +401,11 @@
   <section id="place" class="py-28 bg-card">
     <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
       <div class="reveal">
-        <p class="font-eyebrow text-xs tracking-[0.2em] text-celadon mb-4">ГДЕ МЫ</p>
-        <h2 class="font-display text-4xl mb-6">Заходите на чай</h2>
+        <p data-i18n="place.eyebrow" class="font-eyebrow text-xs tracking-[0.2em] text-celadon mb-4">Gdzie jesteśmy</p>
+        <h2 data-i18n="place.title" class="font-display text-4xl mb-6">Wpadnijcie na herbatę</h2>
         <p class="text-ink/70 mb-2">ul. Przykładowa 12, Warszawa</p>
-        <p class="text-ink/70 mb-2">Пн–Вс: 10:00–21:00</p>
-        <p class="text-ink/70">+48 000 000 000</p>
+        <p data-i18n="place.hours" class="text-ink/70 mb-2">Pn –Nd : 10:00–23:00</p>
+        <a href="tel:+48226359014" class="text-ink/70">+48 226 359 014</a>
       </div>
 
       <!-- Google Maps embed — бесплатный iframe, ключ API не нужен.

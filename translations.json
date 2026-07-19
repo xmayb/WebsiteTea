@@ -12,11 +12,18 @@
     "section.menu": "MENU",
     "section.brew": "Co dzisiaj parzymy?",
     "section.greenTea": "Zielona herbata",
+    "section.produced.greenTea": "Somewhere so",
+    "section.produced.blackTea": "SOmewhere so",
+    "section.produced.blendsTea": "Somewher so",
+    "section.produced.desserts": "Somewher",
     "section.produced": "Skądś tam",
     "section.price": "od 18 zł",
     "section.blackTea": "Czarna herbata",
     "section.blendsTea": "Mieszanki herbaciane",
-    "section.desserts": "Desery"
+    "section.desserts": "Desery",
+    "place.eyebrow": "Gdzie jesteśmy",
+    "place.title": "Wpadnijcie na herbatę",
+    "place.hours": "Pn –Nd : 10:00–23:00"
   },
   "en": {
     "hero.title": "Time to slow<span class='text-amber italic'> down</span><br>over tea",
@@ -31,11 +38,17 @@
     "section.menu": "MENU",
     "section.brew": "What are we brewing today?",
     "section.greenTea": "Green Tea",
-    "section.produced": "Somewhere so",
+    "section.produced.greenTea": "Somewhere so",
+    "section.produced.blackTea": "SOmewhere so",
+    "section.produced.blendsTea": "Somewher so",
+    "section.produced.desserts": "Somewher",
     "section.price": "from 18 zł",
     "section.blackTea": "Black Tea",
     "section.blendsTea": "Blends Tea",
-    "section.desserts": "Desserts"
+    "section.desserts": "Desserts",
+    "place.eyebrow": "Where we are",
+    "place.title": "Come over for some tea",
+    "place.hours": "Mon–Sun : 10:00–23:00"
   },
   "ru": {
     "hero.title": "Время замедлить<span class='text-amber italic'> ход</span><br>за чаем",
@@ -50,10 +63,17 @@
     "section.menu": "МЕНЮ",
     "section.brew": "Что завариваем сегодня?",
     "section.greenTea": "Зеленый чай",
+    "section.produced.greenTea": "Somewhere so",
+    "section.produced.blackTea": "SOmewhere so",
+    "section.produced.blendsTea": "Somewher so",
+    "section.produced.desserts": "Somewher",
     "section.produced": "Откуда-то оттуда",
     "section.price": "от 18 zł",
     "section.blackTea": "Черный чай",
     "section.blendsTea": "Чайные купажи",
-    "section.desserts": "Десерты"
+    "section.desserts": "Десерты",
+    "place.eyebrow": "Где мы",
+    "place.title": "Приходите на чай",
+    "place.hours": "Пн–Вс : 10:00–23:00"
   }
 }
