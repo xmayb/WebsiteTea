@@ -1,6 +1,23 @@
-// === 1. Sticky nav: меняем фон после того как проскроллили héro ===
-const nav = document.getElementById('site-nav');
-const steepBar = document.getElementById('steep-bar');
+// === Загрузка данных: переводы + меню, параллельно ===
+// Promise.all запускает оба fetch ОДНОВРЕМЕННО, не по очереди —
+// не ждём переводы, чтобы только потом начать грузить меню.
+// .then(([a, b]) => ...) — деструктуризация массива результатов в порядке, как они были переданы в Promise.all
+Promise.all([
+  fetch('translations.json').then(res => res.json()),
+  fetch('menu.json').then(res => res.json())
+]).then(([translationsData, menuData]) => {
+  window.translations = translationsData;
+  window.menuData = menuData;
+
+  const startLang = localStorage.getItem('lang') || 'pl';
+  setLanguage(startLang);
+  updateLangButtonLabel(startLang);
+  renderMenu(startLang);
+});
+
+function getCurrentLang() {
+  return localStorage.getItem('lang') || 'pl';
+}
 
 function setLanguage(lang) {
   if (!window.translations || !window.translations[lang]) return;
@@ -21,65 +38,101 @@ function updateLangButtonLabel(lang) {
 const languageCycle = ['pl', 'en', 'ru'];
 
 function nextLanguage() {
-  const current = localStorage.getItem('lang');
+  const current = getCurrentLang();
   const currentIndex = languageCycle.indexOf(current);
   const nextIndex = (currentIndex + 1) % languageCycle.length;
   const next = languageCycle[nextIndex];
   setLanguage(next);
   updateLangButtonLabel(next);
+  renderMenu(next); // язык переключился — перерисовываем и меню тоже, не только статичный текст
 }
 
-fetch('translations.json')
-  .then(res => res.json())
-  .then(data => {
-    window.translations = data;
-    const startLang = localStorage.getItem('lang') || 'en';
-    setLanguage(startLang);
-    updateLangButtonLabel(startLang);
+// === Рендер карточек категорий меню из menu.json ===
+function renderMenu(lang) {
+  const container = document.getElementById('menu-grid');
+  if (!container || !window.menuData) return;
+  container.innerHTML = '';
+
+  window.menuData.categories.forEach(category => {
+    const totalItems = category.subcategories.reduce((sum, sub) => sum + sub.items.length, 0);
+    const card = document.createElement('div');
+    card.className = 'reveal relative bg-card rounded-2xl p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300';
+    card.innerHTML = `
+  <button onclick="openCategoryModal('${category.id}')" class="absolute inset-0 z-10 w-full h-full opacity-0 cursor-pointer <button onclick="openCategoryModal('${category.id}')""></button>
+  <div class="w-full h-40 rounded-xl mb-4 overflow-hidden">
+    <img src="${category.image}" alt="${category.name[lang]}" class="w-full h-full object-cover">
+  </div>
+  <h3 class="font-display text-xl mb-2">${category.name[lang]}</h3>
+  <p class="text-sm text-ink/60">${totalItems} pozycji</p>
+`;
+    container.appendChild(card);
+    revealObserver.observe(card); // новая карточка тоже должна получить scroll-reveal анимацию
   });
+}
+
+// === Рендер содержимого модалки по клику на категорию ===
+function openCategoryModal(categoryId) {
+  const category = window.menuData.categories.find(c => c.id === categoryId);
+  const lang = getCurrentLang();
+  const modalBody = document.getElementById('category-modal-body');
+
+  const nonEmptySubcats = category.subcategories.filter(sub => sub.items.length > 0);
+
+  modalBody.innerHTML = `
+    <h3 class="font-display text-2xl text-ink mb-6">${category.name[lang]}</h3>
+    ${nonEmptySubcats.map(sub => `
+      <div class="mb-6">
+        <p class="font-eyebrow text-xs tracking-[0.2em] text-celadon uppercase mb-3">${sub.name[lang]}</p>
+        ${sub.items.map(item => `
+          <div class="bg-paper rounded-xl p-4 mb-3">
+            <div class="flex justify-between items-start gap-3">
+            
+              <p class="font-medium text-ink">${item.name[lang]}</p>
+              <span class="font-eyebrow text-amber whitespace-nowrap text-sm">${item.price} zł</span>
+            </div>
+            ${item.desc[lang] ? `<p class="text-sm text-ink/60 mt-1">${item.desc[lang]}</p>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    `).join('')}
+  `;
+
+  document.getElementById('category-modal').showModal();
+}
+
+// === Мобильное меню ===
+function toggleMobileMenu() {
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.add('hidden');
+}
+
+// === Sticky nav + steep-bar ===
+const nav = document.getElementById('site-nav');
+const steepBar = document.getElementById('steep-bar');
 
 function onScroll() {
-  // Фон навбара — только когда ушли из hero-зоны
   if (window.scrollY > 80) {
     nav.classList.add('bg-paper/90', 'backdrop-blur-sm', 'shadow-sm');
   } else {
     nav.classList.remove('bg-paper/90', 'backdrop-blur-sm', 'shadow-sm');
   }
-
-  // Сигнатурная полоса "заваривания" — процент прокрутки страницы
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
   steepBar.style.width = percent + '%';
 }
-
-// scroll-событие срабатывает очень часто — на реальном проекте это стоит
-// "throttle"-ить (например через requestAnimationFrame), для скелета хватит и так
 window.addEventListener('scroll', onScroll);
 onScroll();
 
-// === 2. Scroll-reveal через IntersectionObserver ===
-// Это современный и производительный способ узнать "элемент показался на экране",
-// без ручного вычисления getBoundingClientRect() на каждый скролл.
+// === Scroll-reveal ===
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('in-view');
-      revealObserver.unobserve(entry.target); // анимация один раз, не при каждом скролле обратно
+      revealObserver.unobserve(entry.target);
     }
   });
 }, { threshold: 0.15 });
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-//Modal window
-function openModal() {
-  document.getElementById('myModal').classList.remove('hidden');
-}
-function closeModal() {
-  document.getElementById('myModal').classList.add('hidden');
-}
-
-
-
-
-

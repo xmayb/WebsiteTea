@@ -1,0 +1,223 @@
+{
+  "categories": [
+    {
+      "id": "tea",
+      "image": "img/ceremony-tea.jpg",
+      "name": {
+        "pl": "Herbata",
+        "en": "Tea",
+        "ru": "Чай"
+      },
+      "subcategories": [
+        {
+          "id": "tea-white",
+          "name": {
+            "pl": "Biała",
+            "en": "White",
+            "ru": "Белый"
+          },
+          "items": []
+        },
+        {
+          "id": "tea-yellow",
+          "name": {
+            "pl": "Żółta",
+            "en": "Yellow",
+            "ru": "Жёлтый"
+          },
+          "items": []
+        },
+        {
+          "id": "tea-oolong",
+          "name": {
+            "pl": "Oolong",
+            "en": "Oolong",
+            "ru": "Улун"
+          },
+          "items": []
+        },
+        {
+          "id": "tea-green",
+          "name": {
+            "pl": "Zielona",
+            "en": "Green",
+            "ru": "Зелёный"
+          },
+          "items": [
+            {
+              "name": {
+                "pl": "Longjing",
+                "en": "Longjing",
+                "ru": "Лунцзин"
+              },
+              "desc": {
+                "pl": "",
+                "en": "",
+                "ru": ""
+              },
+              "price": 18
+            }
+          ]
+        },
+        {
+          "id": "tea-black",
+          "name": {
+            "pl": "Czarna",
+            "en": "Black",
+            "ru": "Чёрный"
+          },
+          "items": []
+        },
+        {
+          "id": "tea-blended",
+          "name": {
+            "pl": "Mieszana",
+            "en": "Blended",
+            "ru": "Смесь"
+          },
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "infusions",
+      "image": "img/view-tea.jpg",
+      "name": {
+        "pl": "Napary",
+        "en": "Infusions",
+        "ru": "Настои"
+      },
+      "subcategories": [
+        {
+          "id": "infusions-fruit",
+          "name": {
+            "pl": "Owocowe",
+            "en": "Fruit infusions",
+            "ru": "Фруктовые"
+          },
+          "items": [
+            {
+              "name": {
+                "pl": "Piña Colada",
+                "en": "Piña Colada",
+                "ru": "Пина Колада"
+              },
+              "desc": {
+                "pl": "Kokos, ananas, jabłko, dzika róża, płatki róży",
+                "en": "Coconut, pineapple, apple, wild rose fruit, rose petal",
+                "ru": "Кокос, ананас, яблоко, шиповник, лепестки розы"
+              },
+              "price": 26
+            },
+            {
+              "name": {
+                "pl": "Fruit Garden",
+                "en": "Fruit Garden",
+                "ru": "Фруктовый сад"
+              },
+              "desc": {
+                "pl": "Truskawka, jeżyna, jabłko, czarna porzeczka",
+                "en": "Strawberry, blackberry, apple, blackcurrant",
+                "ru": "Клубника, ежевика, яблоко, чёрная смородина"
+              },
+              "price": 26
+            }
+          ]
+        },
+        {
+          "id": "infusions-rooibos",
+          "name": {
+            "pl": "Rooibos",
+            "en": "Rooibos",
+            "ru": "Ройбуш"
+          },
+          "items": []
+        },
+        {
+          "id": "infusions-yerba",
+          "name": {
+            "pl": "Yerba Mate",
+            "en": "Yerba Mate",
+            "ru": "Мате"
+          },
+          "items": []
+        },
+        {
+          "id": "infusions-special",
+          "name": {
+            "pl": "Specjalne",
+            "en": "Special infusions",
+            "ru": "Особые настои"
+          },
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "image": "img/dessert.jpg",
+      "name": {
+        "pl": "Desery",
+        "en": "Desserts",
+        "ru": "Десерты"
+      },
+      "subcategories": [
+        {
+          "id": "desserts-cakes",
+          "name": {
+            "pl": "Ciasta",
+            "en": "Cakes",
+            "ru": "Пироги и торты"
+          },
+          "items": [
+            {
+              "name": {
+                "pl": "Sernik",
+                "en": "Cheesecake",
+                "ru": "Чизкейк"
+              },
+              "desc": {
+                "pl": "",
+                "en": "",
+                "ru": ""
+              },
+              "price": 23
+            },
+            {
+              "name": {
+                "pl": "Gibanica",
+                "en": "Gibanica",
+                "ru": "Гибаница"
+              },
+              "desc": {
+                "pl": "Ciepłe ciasto z jabłkami, twarożkiem, makiem i orzechami",
+                "en": "Warm pastry with apples, cottage cheese, poppy seeds and nuts",
+                "ru": "Тёплый пирог с яблоками, творогом, маком и орехами"
+              },
+              "price": 24
+            }
+          ]
+        },
+        {
+          "id": "desserts-icecream",
+          "name": {
+            "pl": "Lodowe",
+            "en": "Ice-cream desserts",
+            "ru": "Десерты с мороженым"
+          },
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "image": "img/pouring-tea-2.jpg",
+      "name": {
+        "pl": "Dodatki",
+        "en": "Extras",
+        "ru": "Дополнения"
+      },
+      "subcategories": []
+    }
+  ]
+}
